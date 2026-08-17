@@ -1,80 +1,137 @@
-import { useEffect, useState } from "react";
-
 function Services() {
-
-  const [services, setServices] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-
-    fetch("http://localhost:5000/api/services")
-      .then((response) => response.json())
-      .then((data) => {
-
-        setServices(data);
-        setLoading(false);
-
-      })
-      .catch((error) => {
-
-        console.log(error);
-        setLoading(false);
-
-      });
-
-  }, []);
-
-
-  if (loading) {
-    return (
-      <div className="container text-center mt-5">
-        <h3>Loading services...</h3>
-      </div>
-    );
-  }
-
-
   return (
     <div className="container mt-5">
 
-      <h1 className="text-center mb-4">
-        Our Services
-      </h1>
-
+      <h2 className="text-center mb-4">
+        🔧 Available Services
+      </h2>
 
       <div className="row">
 
-        {services.map((service) => (
+        
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Premium Service(All Sports Category Bike)</h4>
 
-          <div className="col-md-4 mb-4" key={service.id}>
+            <p>
+              Complete bike servicing and checkup, including engine, brakes, chain, Air Filter change, Engine Check, Oil Change, Brake Service, Chain Service,Fuel Injection cleaning, Electrical System Check, Suspension Check, Tyre Inspection, Battery Check, Fluid Top-Up,And More...
+            </p>
 
-            <div className="card h-100 shadow-sm">
+            <h5>৳1600</h5>
 
-              <div className="card-body">
-
-                <h4 className="card-title">
-                  {service.name}
-                </h4>
-
-                <p className="card-text">
-                  {service.description}
-                </p>
-
-                <h5 className="text-primary">
-                  ৳ {service.price}
-                </h5>
-
-                <button className="btn btn-primary mt-2">
-                  Book Now
-                </button>
-
-              </div>
-
-            </div>
-
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
           </div>
+        </div>
 
-        ))}
+
+    
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Engine Check</h4>
+
+            <p>
+              Engine performance and noise inspection,Engine oil and filter check, Spark plug inspection, Fuel system check, Cooling system inspection
+            </p>
+
+            <h5>৳700</h5>
+
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
+          </div>
+        </div>
+
+
+        
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Bike wash</h4>
+
+            <p>
+              Complete bike foam wash and polishing, Chain cleaning and lubrication 
+            </p>
+
+            <h5>৳200</h5>
+
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
+          </div>
+        </div>
+
+
+        
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Premium Service(All Standard Category Bike)</h4>
+
+            <p>
+              Bike Service, Engine Check, Oil Change, Brake Service, Chain Service,Carborator cleaning, Electrical System Check, Suspension Check, Tyre Inspection, Battery Check, Fluid Top-Up,and More...
+            </p>
+
+            <h5>৳1400</h5>
+
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
+          </div>
+        </div>
+
+
+        
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Chain Service</h4>
+
+            <p>
+              Chain cleaning, adjustment and lubrication,Chain tension check and adjustment, Chain wear inspection and replacement if necessary
+            </p>
+
+            <h5>৳400</h5>
+
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
+          </div>
+        </div>
+
+
+        
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Tyre Service</h4>
+
+            <p>
+              Tyre inspection, repair and maintenance
+            </p>
+
+            <h5>৳450</h5>
+
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
+          </div>
+        </div>
+
+
+        
+        <div className="col-md-4 mb-4">
+          <div className="card shadow p-3 h-100">
+            <h4>Standard Service(All Category Bike)</h4>
+
+            <p>
+              Basic bike inspection and regular maintenance, Chain lubrication, Brake adjustment, Oil top-up, Fluid check and top-up, Battery check and maintenance, more...
+            </p>
+
+            <h5>৳800</h5>
+
+            <button className="btn btn-primary mt-2">
+              Book Service
+            </button>
+          </div>
+        </div>
 
       </div>
 
